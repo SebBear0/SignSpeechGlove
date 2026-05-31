@@ -1,0 +1,8 @@
+[package]
+name = "hand"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sensors = { path = "../sensors" }
+hand_signs = { path = "../hand_signs" }
