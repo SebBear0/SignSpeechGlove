@@ -1,1 +1,3 @@
 target
+model/voice.onnx.json
+model/voice.onnx
