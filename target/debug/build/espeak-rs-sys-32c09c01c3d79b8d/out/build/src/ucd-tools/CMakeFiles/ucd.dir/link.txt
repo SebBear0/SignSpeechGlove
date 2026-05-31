@@ -1,2 +1,0 @@
-/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ar qc libucd.a CMakeFiles/ucd.dir/src/case.c.o CMakeFiles/ucd.dir/src/categories.c.o CMakeFiles/ucd.dir/src/ctype.c.o CMakeFiles/ucd.dir/src/proplist.c.o CMakeFiles/ucd.dir/src/scripts.c.o CMakeFiles/ucd.dir/src/tostring.c.o
-/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ranlib libucd.a
