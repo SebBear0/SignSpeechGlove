@@ -1,0 +1,3 @@
+/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/build/_deps/sonic-git-subbuild/CMakeFiles/sonic-git-populate.dir
+/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/build/_deps/sonic-git-subbuild/CMakeFiles/edit_cache.dir
+/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/build/_deps/sonic-git-subbuild/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,528 @@
+cargo:rustc-link-lib=speechPlayer
+cargo:rustc-link-lib=espeak-ng
+cargo:rustc-link-lib=ucd
+cargo:rerun-if-env-changed=TARGET
+cargo:rerun-if-env-changed=BINDGEN_EXTRA_CLANG_ARGS_x86_64-unknown-linux-gnu
+cargo:rerun-if-env-changed=BINDGEN_EXTRA_CLANG_ARGS_x86_64_unknown_linux_gnu
+cargo:rerun-if-env-changed=BINDGEN_EXTRA_CLANG_ARGS
+cargo:rerun-if-changed=wrapper.h
+cargo:rerun-if-changed=./espeak-ng/src/include/espeak-ng/speak_lib.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/stdio.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/libc-header-start.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/features.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/features-time64.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wordsize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/timesize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wordsize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/stdc-predef.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/sys/cdefs.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wordsize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/long-double.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/gnu/stubs.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/gnu/stubs-64.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/stddef.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_size_t.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_null.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/stdarg.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stdarg___gnuc_va_list.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/features.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wordsize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/timesize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wordsize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/typesizes.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/time64.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/__fpos_t.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/__mbstate_t.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/__fpos64_t.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/__mbstate_t.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/__FILE.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/FILE.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/struct_FILE.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wordsize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types/cookie_io_functions_t.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/stdio_lim.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/floatn.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/features.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/floatn-common.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/features.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/long-double.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/stddef.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_header_macro.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_ptrdiff_t.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_size_t.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_wchar_t.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_null.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_max_align_t.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/__stddef_offsetof.h
+cargo:rerun-if-changed=./espeak-ng/src/include/espeak-ng/espeak_ng.h
+cargo:rerun-if-changed=/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/espeak-ng/src/include/espeak-ng/speak_lib.h
+cargo:rerun-if-changed=./espeak-ng/src/include/espeak-ng/encoding.h
+cargo:rerun-if-changed=/nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/resource-root/include/stdint.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/stdint.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/libc-header-start.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/features.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wchar.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/wordsize.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/stdint-intn.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/stdint-uintn.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/stdint-least.h
+cargo:rerun-if-changed=/nix/store/15h9askp4k1lx44d9871wid23j2a8ijp-glibc-2.42-61-dev/include/bits/types.h
+cargo:rerun-if-changed=wrapper.h
+cargo:rerun-if-changed=./espeak-ng
+CMAKE_TOOLCHAIN_FILE_x86_64-unknown-linux-gnu = None
+CMAKE_TOOLCHAIN_FILE_x86_64_unknown_linux_gnu = None
+HOST_CMAKE_TOOLCHAIN_FILE = None
+CMAKE_TOOLCHAIN_FILE = None
+CMAKE_GENERATOR_x86_64-unknown-linux-gnu = None
+CMAKE_GENERATOR_x86_64_unknown_linux_gnu = None
+HOST_CMAKE_GENERATOR = None
+CMAKE_GENERATOR = None
+CMAKE_PREFIX_PATH_x86_64-unknown-linux-gnu = None
+CMAKE_PREFIX_PATH_x86_64_unknown_linux_gnu = None
+HOST_CMAKE_PREFIX_PATH = None
+CMAKE_PREFIX_PATH = None
+CMAKE_x86_64-unknown-linux-gnu = None
+CMAKE_x86_64_unknown_linux_gnu = None
+HOST_CMAKE = None
+CMAKE = None
+CMake project was already configured. Skipping configuration step.
+[  2%] Built target sonic
+[  7%] Built target ucd
+[  6%] Built target speechPlayer
+[ 27%] Built target espeak-ng
+[ 29%] Built target espeak-ng-bin
+[ 30%] Link espeak-ng to compat names
+[100%] Built target data
+[100%] Built target speak-ng
+Install the project...
+-- Install configuration: "Release"
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/jbo_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/he_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/piqd_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ka_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/pap_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ja_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/si_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ro_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ne_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/hak_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/te_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ko_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sr_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ur_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/el_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/th_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/et_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/smj_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/pa_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/mi_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/mto_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/id_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/cmn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/hr_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ta_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sk_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/anikaRobot
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Mario
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/benjamin
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/michel
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/edward
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Gene2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m7
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/f1
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Mike
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/iven4
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Andrea
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/miguel
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/iven3
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/rob
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Diogo
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/antonio
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/aunty
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/whisperf
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/klatt
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Jacky
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/norbert
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/grandma
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/croak
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m4
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/shelby
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/mike2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft6
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/klatt6
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/max
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/RicishayMax
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/klatt3
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Annie
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft5
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/quincy
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/zac
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Storm
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Demonic
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Nguyen
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/RicishayMax2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/RicishayMax3
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Mr serious
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/belinda
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/david
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/victor
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Gene
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/pablo
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/iven
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/f5
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/kaukovalta
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/fast
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/steph2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft3
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/AnxiousAndy
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/UniRobot
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/announcer
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robert
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/edward2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m1
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft8
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/paul
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/grandpa
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Henrique
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/ian
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/sandro
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/f3
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/anika
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft7
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft4
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/adam
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/linda
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m5
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Andy
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/gustave
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/john
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Michael
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/pedro
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/klatt5
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/klatt4
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/steph
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/klatt2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/steph3
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Alicia
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/ed
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Marco
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/travis
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Tweaky
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Alex
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/boris
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/iven2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/marcelo
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Reed
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/robosoft
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/caleb
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Hugo
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Lee
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m6
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m8
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/m3
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/Denis
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/f4
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/whisper
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/voices/!v/f2
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/as_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/tr_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/am_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/fa_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/la_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/uz_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/da_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/phondata-manifest
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/tt_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/qya_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/de_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/bn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ky_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ar_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/hu_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/eo_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/pl_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lfn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sjn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/bpy_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sl_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/en_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/qdb_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/kok_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/phonindex
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/bs_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/mr_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/chr_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sq_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/yue_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/tn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/es_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/intonations
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/kl_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/cv_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/vi_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/quc_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/gd_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/qu_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/gn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ht_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lb_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/hi_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/or_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ine
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ine/hyw
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ine/hy
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ine/sq
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/cus
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/cus/om
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/iro
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/iro/chr
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/bat
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/bat/ltg
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/bat/lv
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/bat/lt
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zls
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zls/mk
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zls/sr
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zls/bs
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zls/bg
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zls/sl
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zls/hr
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/lb
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/de
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-GB-x-gbcwmd
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-029
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-US-nyc
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-Shaw
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-GB-x-rp
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/af
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-US
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-GB-scotland
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/en-GB-x-gbclan
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmw/nl
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zlw
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zlw/pl
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zlw/sk
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zlw/cs
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sem
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sem/ar
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sem/am
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sem/he
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sem/ti
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sem/mt
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/eu
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/tai
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/tai/th
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/tai/shn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/grk
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/grk/grc
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/grk/el
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zle
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zle/be
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zle/ru-cl
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zle/ru
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zle/uk
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/zle/ru-LV
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/bnt
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/bnt/sw
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/bnt/tn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/pt
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/pt-BR
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/an
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/ht
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/ca-ba
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/pap
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/es
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/fr-BE
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/it
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/es-419
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/fr
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/ca-nw
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/ro
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/fr-CH
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/ca
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/roa/ca-va
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/myn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/myn/quc
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/esx
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/esx/kl
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sai
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sai/gn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/miz
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/miz/mto
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/jpx
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/jpx/ja
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/cel
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/cel/gd
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/cel/cy
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/cel/ga
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ccs
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ccs/ka
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sit
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sit/yue
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sit/hak
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sit/yue-Latn-jyutping
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sit/cmn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sit/cmn-Latn-pinyin
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/sit/my
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/azc
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/azc/nci
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/itc
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/itc/la
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ira
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ira/fa-Latn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ira/fa
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ira/ku
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/sjn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/ia
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/py
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/qdb
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/lfn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/xex
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/io
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/qya
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/piqd
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/eo
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/art/jbo
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/kk
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/tr
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/nog
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/tk
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/ug
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/tt
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/ky
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/ba
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/uz
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/az
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/kaa
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/trk/cv
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/ur
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/as
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/or
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/gu
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/ne
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/mr
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/pa
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/bn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/sd
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/si
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/hi
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/kok
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/inc/bpy
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/aav
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/aav/vi
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/aav/vi-VN-x-central
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/aav/vi-VN-x-south
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/dra
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/dra/te
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/dra/ml
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/dra/ta
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/dra/kn
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/urj
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/urj/et
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/urj/hu
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/urj/fi
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/urj/smj
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/qu
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/map
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/map/haw
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/ko
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/poz
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/poz/id
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/poz/mi
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/poz/ms
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmq
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmq/da
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmq/sv
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmq/is
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmq/fo
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lang/gmq/nb
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ru_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ti_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ia_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/fr_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ca_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/mt_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/nog_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/no_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ba_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/py_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ms_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sv_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/shn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/kn_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/mk_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/grc_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sd_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/nl_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/is_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/gu_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/phondata
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/sw_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/hy_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/an_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/bg_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/af_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ga_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/uk_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/my_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/cs_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/fi_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/cy_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/be_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/pt_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/haw_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/nci_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ug_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/io_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/az_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/kk_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/om_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/phontab
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lt_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/tk_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ml_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/eu_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/ku_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/lv_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/espeak-ng-data/it_dict
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/lib/pkgconfig/espeak-ng.pc
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/vim/vimfiles/ftdetect
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/vim/vimfiles/ftdetect/espeakfiletype.vim
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/vim/vimfiles/syntax
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/vim/vimfiles/syntax/espeakrules.vim
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/share/vim/vimfiles/syntax/espeaklist.vim
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/bin/espeak-ng
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/include/espeak
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/include/espeak/speak_lib.h
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/include/espeak-ng
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/include/espeak-ng/encoding.h
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/include/espeak-ng/espeak_ng.h
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/include/espeak-ng/speak_lib.h
+-- Up-to-date: /home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/lib/libespeak-ng.a
+cargo:root=/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out
+cargo:rustc-link-search=/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/lib
+cargo:rustc-link-search=/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/build/src/speechPlayer
+cargo:rustc-link-search=/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out/build/src/ucd-tools
+cargo:rustc-link-search=/home/seb/projects/rpi_hand/target/debug/build/espeak-rs-sys-32c09c01c3d79b8d/out
+cargo:rustc-link-lib=static=espeak-ng
+cargo:rustc-link-lib=dylib=stdc++

@@ -1,0 +1,2 @@
+/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ar qc libspeechPlayer.a CMakeFiles/speechPlayer.dir/src/frame.cpp.o CMakeFiles/speechPlayer.dir/src/speechPlayer.cpp.o CMakeFiles/speechPlayer.dir/src/speechWaveGenerator.cpp.o
+/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ranlib libspeechPlayer.a
